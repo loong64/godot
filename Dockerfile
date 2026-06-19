@@ -10,10 +10,15 @@ RUN : \
         libstdc++-static \
         patch \
         pkgconfig \
-        scons \
+        python3-pip \
+        python3-setuptools \
         wayland-devel \
  && yum clean all \
  && :
+
+# SCons
+RUN : \
+ && pip install scons==4.4
 
 # Clang
 ARG RUNNER_ARCH
