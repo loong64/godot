@@ -16,9 +16,11 @@ RUN : \
  && yum clean all \
  && :
 
-# SCons
+ENV PIP_EXTRA_INDEX_URL=https://gitlab.com/api/v4/projects/65746188/packages/pypi/simple
 RUN : \
- && pip install scons==4.4
+ && pip install -U pip \
+ && pip install scons==4.4 zstandard \
+ && :
 
 # Clang
 ARG RUNNER_ARCH
