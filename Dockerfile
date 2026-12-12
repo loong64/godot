@@ -13,6 +13,7 @@ RUN : \
         python3-pip \
         python3-setuptools \
         wayland-devel \
+        zstd \
  && yum clean all \
  && :
 
@@ -26,7 +27,7 @@ RUN : \
 ARG RUNNER_ARCH
 RUN : \
  && cd /opt \
- && curl -LO https://github.com/loong64/static-clang-build/raw/refs/heads/main/install-static-clang.sh \
+ && curl -LO https://github.com/loong64/godot/raw/refs/heads/master/install-static-clang.sh \
  && bash ./install-static-clang.sh \
  && rm -f ./install-static-clang.sh \
  && :

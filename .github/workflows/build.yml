@@ -99,7 +99,7 @@ jobs:
       - name: Build Binaries
         run: |
           DOCKER_IMAGE="ghcr.io/${{ github.repository }}:build-linux-${{ matrix.platform }}"
-          DOCKER_CMD="scons platform=linuxbsd target=${{ matrix.target }} production=yes use_llvm=yes lto=none"
+          DOCKER_CMD="scons platform=linuxbsd target=${{ matrix.target }} production=yes use_llvm=yes linker=lld"
           docker run --rm \
             --platform linux/loong64 \
             --env BUILD_NAME="community" \
